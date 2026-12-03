@@ -70,6 +70,34 @@
 
     .profile { text-align:left; }
 
+    .language-switch {
+      display:flex;
+      align-items:center;
+      gap:6px;
+      margin:0 0 22px;
+    }
+
+    .language-switch button {
+      border:1px solid var(--line);
+      background:var(--card);
+      color:var(--muted);
+      border-radius:999px;
+      padding:7px 13px;
+      font:inherit;
+      font-size:.78rem;
+      font-weight:700;
+      cursor:pointer;
+      transition:all .2s ease;
+    }
+
+    .language-switch button.active,
+    .language-switch button:hover {
+      background:var(--accent);
+      border-color:var(--accent);
+      color:#fff;
+    }
+
+
     .profile-photo {
       width:150px;
       height:150px;
@@ -303,6 +331,19 @@
       font-size:.78rem;
       line-height:1.6;
     }
+
+    .project-link {
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      margin-top:16px;
+      color:var(--accent);
+      font-size:.84rem;
+      font-weight:700;
+      transition:gap .2s ease;
+    }
+
+    .project-link:hover { gap:10px; }
 
     .project-newsletter { grid-column:1/-1; }
 
@@ -599,6 +640,11 @@
 
         <h1>Gaëlle Duthe</h1>
 
+        <div class="language-switch" role="group" aria-label="Choose website language">
+          <button type="button" class="active" data-language="en" aria-pressed="true">EN</button>
+          <button type="button" data-language="fr" aria-pressed="false">FR</button>
+        </div>
+
         <p class="profile-role">
           Multilingual Copywriter &<br>
           Localization Specialist
@@ -698,6 +744,7 @@
           <button class="filter-btn" data-filter="localization">Localization</button>
           <button class="filter-btn" data-filter="copywriting">Copywriting</button>
           <button class="filter-btn" data-filter="ecommerce">E-commerce</button>
+          <button class="filter-btn" data-filter="landing-pages">Landing Pages</button>
         </div>
 
         <div class="portfolio-grid">
@@ -798,6 +845,84 @@
                 EN → FR · Translation · Localization · Copywriting ·
                 Content adaptation · Editorial quality
               </div>
+            </div>
+          </article>
+
+          <article class="project" data-category="landing-pages ecommerce localization">
+            <div class="project-image">
+              <img
+                src="https://image.thum.io/get/width/1200/crop/750/noanimate/https://www.beliani.fr/content/decoration-de-noel-pour-la-maison/"
+                alt="Aperçu de la landing page Beliani – Décoration de Noël pour la maison"
+                loading="lazy"
+                onclick="openImage(this.src, this.alt)"
+              >
+            </div>
+            <div class="project-content">
+              <div class="project-category">Landing Page · Proofreading · Localization</div>
+              <h3>Christmas Home Decoration</h3>
+              <p class="project-description">
+                AI-assisted landing page content creation, followed by thorough proofreading,
+                correction and editorial refinement. Adapted to the French-speaking market
+                to ensure accurate, fluent and engaging content.
+              </p>
+              <div class="project-meta">
+                FR · AI-assisted content creation · Proofreading · Editorial refinement · Localization
+              </div>
+              <a class="project-link" href="https://www.beliani.fr/content/decoration-de-noel-pour-la-maison/" target="_blank" rel="noopener noreferrer">
+                View live landing page <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="project" data-category="landing-pages ecommerce localization">
+            <div class="project-image">
+              <img
+                src="https://image.thum.io/get/width/1200/crop/750/noanimate/https://www.beliani.fr/content/tissu-boucle-ou-chenille-guide-comparatif/"
+                alt="Preview of the Beliani landing page – Bouclé or chenille fabric comparison guide"
+                loading="lazy"
+                onclick="openImage(this.src, this.alt)"
+              >
+            </div>
+            <div class="project-content">
+              <div class="project-category">Landing Page · Proofreading · Localization</div>
+              <h3>Bouclé or Chenille Fabric: Comparison Guide</h3>
+              <p class="project-description">
+                AI-assisted content creation and in-depth editorial review of a comparison
+                guide. Proofread, corrected and refined to ensure clear explanations,
+                accurate terminology and natural French phrasing.
+              </p>
+              <div class="project-meta">
+                FR · AI-assisted content creation · Proofreading · Editorial refinement · Localization
+              </div>
+              <a class="project-link" href="https://www.beliani.fr/content/tissu-boucle-ou-chenille-guide-comparatif/" target="_blank" rel="noopener noreferrer">
+                View live landing page <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="project" data-category="landing-pages ecommerce localization">
+            <div class="project-image">
+              <img
+                src="https://image.thum.io/get/width/1200/crop/750/noanimate/https://www.beliani.fr/content/guide-du-mobilier-industriel/"
+                alt="Preview of the Beliani landing page – Industrial furniture guide"
+                loading="lazy"
+                onclick="openImage(this.src, this.alt)"
+              >
+            </div>
+            <div class="project-content">
+              <div class="project-category">Landing Page · Proofreading · Localization</div>
+              <h3>Industrial Furniture Guide</h3>
+              <p class="project-description">
+                AI-assisted landing page content creation, followed by comprehensive
+                proofreading, correction and editorial optimization for French-speaking
+                audiences.
+              </p>
+              <div class="project-meta">
+                FR · AI-assisted content creation · Proofreading · Editorial refinement · Localization
+              </div>
+              <a class="project-link" href="https://www.beliani.fr/content/guide-du-mobilier-industriel/" target="_blank" rel="noopener noreferrer">
+                View live landing page <span aria-hidden="true">↗</span>
+              </a>
             </div>
           </article>
 
@@ -1061,6 +1186,133 @@
     sections.forEach(section => {
       observer.observe(section);
     });
+
+    // Bilingual content: English is the default language.
+    const translations = {
+      fr: {
+        '.profile-role': ['Rédactrice multilingue &<br>Spécialiste en localisation'],
+        '.nav a': ['À propos', 'Expertise', 'Portfolio', 'CV', 'Contact'],
+        '#about .section-label': ['À propos'],
+        '#about h2': ['Des mots qui voyagent<br>au-delà des langues.'],
+        '#about .intro': ['Je crée, traduis, localise et optimise des contenus digitaux pour des publics francophones et internationaux, en associant expertise éditoriale, marketing, SEO/GEO et outils d’intelligence artificielle.'],
+        '#about .about-highlight': ['<strong>Des mots justes. Une localisation naturelle.</strong><br>Des contenus adaptés à leur public — et non simplement traduits mot à mot.'],
+        '#expertise .section-label': ['Expertise'],
+        '#expertise > h2': ['Mes compétences'],
+        '.expertise-card h3': ['Rédaction', 'Traduction', 'Localisation', 'Contenus SEO', 'Contenus GEO', 'Révision & correction'],
+        '.expertise-card p': [
+          'Des contenus engageants et orientés conversion, adaptés à l’identité de marque et au public cible.',
+          'Traduction de l’anglais et de l’espagnol vers le français, avec une attention particulière portée à la précision, à la fluidité et au naturel.',
+          'Adaptation des contenus, du ton et des messages aux publics francophones et à leurs références culturelles.',
+          'Des contenus pensés pour les moteurs de recherche, alliant lisibilité, structure et stratégie de mots-clés.',
+          'Des contenus structurés pour renforcer leur visibilité et leur pertinence dans les expériences de recherche basées sur l’IA.',
+          'Relecture éditoriale, correction et contrôle qualité pour des contenus finalisés et soignés.'
+        ],
+        '#portfolio .section-label': ['Portfolio'],
+        '#portfolio > h2': ['Quelques projets'],
+        '.filters button': ['Tout', 'Localisation', 'Rédaction', 'E-commerce', 'Pages de contenu'],
+        '.project-category': [
+          'Localisation · Rédaction',
+          'Localisation · E-commerce',
+          'Localisation · Rédaction',
+          'Création de contenu avec IA · Relecture · Localisation',
+          'Création de contenu avec IA · Relecture · Localisation',
+          'Création de contenu avec IA · Relecture · Localisation'
+        ],
+        '.project h3': [
+          'Campagne French Days – Beliani',
+          'Localisation de contenus produits – Beliani',
+          'Localisation de newsletter & adaptation de contenu',
+          'Décoration de Noël pour la maison',
+          'Bouclé ou chenille : guide comparatif',
+          'Guide du mobilier industriel'
+        ],
+        '.project-description': [
+          'Adaptation en français d’une campagne promotionnelle, associant transcréation, localisation et adaptation de la voix de marque au marché français.',
+          'Localisation de contenus produits pour le marché français, avec une attention particulière portée au naturel de la langue, à la clarté, à la cohérence et au ton e-commerce.',
+          'Traduction et adaptation d’une newsletter destinée à un public francophone. Le projet met l’accent sur le naturel de la langue, le ton, la lisibilité et la pertinence culturelle, au-delà d’une traduction littérale.',
+          'Création de contenu pour une page de destination avec l’aide de l’IA, suivie d’une relecture approfondie, de corrections et d’un travail de perfectionnement éditorial. Contenu adapté au marché francophone pour garantir précision, fluidité et attractivité.',
+          'Création de contenu avec l’aide de l’IA et révision éditoriale approfondie d’un guide comparatif. Relecture, corrections et affinage pour garantir des explications claires, une terminologie précise et un français naturel.',
+          'Création de contenu pour une page de destination avec l’aide de l’IA, suivie d’une relecture complète, de corrections et d’une optimisation éditoriale destinées au public francophone.'
+        ],
+        '.project-meta': [
+          'EN → FR · Adaptation de campagne · Transcréation · Voix off · Contrôle qualité',
+          'EN → FR · Localisation produit · E-commerce · Adaptation de contenu',
+          'EN → FR · Traduction · Localisation · Rédaction · Adaptation de contenu · Qualité éditoriale',
+          'FR · Création de contenu avec IA · Relecture · Perfectionnement éditorial · Localisation',
+          'FR · Création de contenu avec IA · Relecture · Perfectionnement éditorial · Localisation',
+          'FR · Création de contenu avec IA · Relecture · Perfectionnement éditorial · Localisation'
+        ],
+        '.project-link': ['Voir la page en ligne ↗', 'Voir la page en ligne ↗', 'Voir la page en ligne ↗'],
+        '#resume .section-label': ['CV'],
+        '#resume > h2': ['Expérience & formation'],
+        '.resume-block h3': ['Expérience professionnelle', 'Formation', 'Langues', 'Outils'],
+        '.timeline-content h4': [
+          'Rédactrice & traductrice',
+          'Responsable adjointe marketing & service client',
+          'Stagiaire marketing & communication',
+          'Stagiaire tourisme & accueil international',
+          'Master Langues étrangères appliquées – Commerce international',
+          'Double licence anglais & espagnol'
+        ],
+        '.timeline-content p': [
+          'Français · Anglais · Espagnol',
+          'Sprachcaffe — Francfort, Allemagne',
+          'Artisans du Monde — Toulouse, France',
+          'Office de tourisme de Metz — Metz, France',
+          'Université de Perpignan',
+          'Année Erasmus à Valladolid, Espagne · Diplômée avec mention'
+        ],
+        '.resume-list div': [
+          '<strong>Français</strong> — Langue maternelle',
+          '<strong>Anglais</strong> — C1',
+          '<strong>Espagnol</strong> — C1',
+          '<strong>Allemand</strong> — A2',
+          'Microsoft Office', 'Google Workspace', 'ChatGPT', 'Claude', 'Trello', 'ClickUp', 'InDesign'
+        ],
+        '#contact .section-label': ['Contact'],
+        '#contact h2': ['Travaillons ensemble.'],
+        '#contact .contact-card p': ['Besoin de contenus multilingues, de localisation en français ou d’un accompagnement éditorial ? Contactez-moi pour discuter de votre projet.'],
+        '.contact-link': ['M’écrire', 'LinkedIn'],
+        'footer': ['© 2026 Gaëlle Duthe · Rédactrice multilingue & spécialiste en localisation']
+      }
+    };
+
+    const originalContent = new Map();
+    function setLanguage(language) {
+      const isFrench = language === 'fr';
+      document.documentElement.lang = language;
+
+      Object.entries(translations.fr).forEach(([selector, frenchValues]) => {
+        const elements = document.querySelectorAll(selector);
+        elements.forEach((element, index) => {
+          if (!originalContent.has(element)) {
+            originalContent.set(element, element.innerHTML);
+          }
+          element.innerHTML = isFrench && frenchValues[index] !== undefined
+            ? frenchValues[index]
+            : originalContent.get(element);
+        });
+      });
+
+      document.querySelectorAll('.language-switch button').forEach(button => {
+        const active = button.dataset.language === language;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+
+      document.title = isFrench
+        ? 'Gaëlle Duthe | Rédactrice multilingue & spécialiste en localisation'
+        : 'Gaëlle Duthe | Multilingual Copywriter & Localization Specialist';
+      document.querySelector('meta[name="description"]').content = isFrench
+        ? 'Gaëlle Duthe — rédactrice multilingue et spécialiste en localisation, traduction, SEO et marketing digital.'
+        : 'Gaëlle Duthe — multilingual copywriter and localization specialist working across content, translation, SEO and digital marketing.';
+    }
+
+    document.querySelectorAll('.language-switch button').forEach(button => {
+      button.addEventListener('click', () => setLanguage(button.dataset.language));
+    });
+
+    setLanguage('en');
   </script>
 
 </body>
