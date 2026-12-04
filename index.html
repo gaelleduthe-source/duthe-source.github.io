@@ -1,33 +1,1279 @@
-<article class="project project-newsletter" data-category="localization copywriting">
-  <div class="newsletter-gallery">
-    <img src="newsletter-1.png"
-         alt="Newsletter project – screenshot 1"
-         loading="lazy"
-         onclick="openImage(this.src,this.alt)">
 
-    <img src="newsletter-2.png"
-         alt="Newsletter project – screenshot 2"
-         loading="lazy"
-         onclick="openImage(this.src,this.alt)">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gaëlle Duthe | Multilingual Copywriter & Localization Specialist</title>
+<meta name="description" content="Gaëlle Duthe — multilingual copywriter and localization specialist.">
 
-    <img src="newsletter-3.png"
-         alt="Newsletter project – screenshot 3"
-         loading="lazy"
-         onclick="openImage(this.src,this.alt)">
-  </div>
+<style>
+:root {
+  --bg:#f8f7f5;
+  --card:#fff;
+  --text:#1c1c1f;
+  --muted:#707078;
+  --line:#e8e5e2;
+  --accent:#b86f51;
+  --accent-soft:#f4e9e3;
+  --dark:#202024;
+  --max:1180px;
+  --sidebar:320px;
+  --radius:18px;
+  --shadow:0 14px 45px rgba(20,20,25,.07);
+}
 
-  <div class="project-content">
-    <h3>Newsletter Localization &amp; Content Adaptation</h3>
+* { box-sizing:border-box; margin:0; padding:0; }
 
-    <p class="project-description">
-      Translation and adaptation of a newsletter for a French-speaking audience.
-      The project focused on natural language, tone of voice, readability and
-      cultural relevance, going beyond word-for-word translation to create
-      content that feels natural to French readers.
-    </p>
+html {
+  scroll-behavior:smooth;
+  width:100%;
+  min-height:100%;
+  overflow-x:hidden;
+}
 
-    <div class="project-meta">
-      EN → FR · Translation · Localization · Copywriting · Content adaptation · Editorial quality
+body {
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  width:100%;
+  min-height:100%;
+  overflow-x:hidden;
+}
+
+body.modal-open { overflow:hidden; }
+a { color:inherit; text-decoration:none; }
+img { max-width:100%; display:block; }
+
+.site {
+  width:100%;
+  max-width:var(--max);
+  min-height:100vh;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:minmax(240px,var(--sidebar)) minmax(0,1fr);
+  gap:50px;
+  padding:50px 28px;
+}
+
+.sidebar { position:sticky; top:35px; height:fit-content; }
+.profile { text-align:left; }
+
+.language-switch {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  margin:0 0 22px;
+}
+
+.language-switch button {
+  border:1px solid var(--line);
+  background:var(--card);
+  color:var(--muted);
+  border-radius:999px;
+  padding:7px 13px;
+  font:inherit;
+  font-size:.78rem;
+  font-weight:700;
+  cursor:pointer;
+  transition:all .2s ease;
+}
+
+.language-switch button.active,
+.language-switch button:hover {
+  background:var(--accent);
+  border-color:var(--accent);
+  color:#fff;
+}
+
+.profile-photo {
+  width:150px;
+  height:150px;
+  object-fit:cover;
+  border-radius:50%;
+  margin-bottom:24px;
+  border:5px solid #fff;
+  box-shadow:var(--shadow);
+}
+
+.profile h1 {
+  font-size:2rem;
+  line-height:1.15;
+  letter-spacing:-.04em;
+  margin-bottom:10px;
+}
+
+.profile-role {
+  color:var(--muted);
+  font-size:.98rem;
+  line-height:1.5;
+  margin-bottom:24px;
+}
+
+.contact-info {
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  font-size:.88rem;
+  color:var(--muted);
+  margin-bottom:30px;
+}
+
+.contact-info a:hover { color:var(--accent); }
+
+.nav {
+  border-top:1px solid var(--line);
+  padding-top:20px;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+
+.nav a {
+  padding:9px 12px;
+  margin-left:-12px;
+  border-radius:10px;
+  color:var(--muted);
+  font-size:.9rem;
+  transition:color .2s ease,background .2s ease;
+}
+
+.nav a:hover,
+.nav a.active {
+  color:var(--text);
+  background:var(--accent-soft);
+}
+
+.nav a.active {
+  color:var(--accent);
+  font-weight:600;
+}
+
+main { width:100%; min-width:0; }
+
+section {
+  scroll-margin-top:35px;
+  margin-bottom:110px;
+  min-width:0;
+}
+
+.section-label {
+  color:var(--accent);
+  font-size:.75rem;
+  text-transform:uppercase;
+  letter-spacing:.14em;
+  font-weight:700;
+  margin-bottom:12px;
+}
+
+h2 {
+  font-size:clamp(2rem,4vw,3.2rem);
+  line-height:1.05;
+  letter-spacing:-.045em;
+  margin-bottom:25px;
+}
+
+.intro {
+  font-size:1.15rem;
+  color:#424248;
+  max-width:760px;
+  line-height:1.75;
+}
+
+.about-highlight {
+  margin-top:35px;
+  padding:28px 30px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  font-size:1.08rem;
+  line-height:1.7;
+}
+
+.expertise-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+  width:100%;
+  min-width:0;
+}
+
+.expertise-card {
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:26px;
+  min-width:0;
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+
+.expertise-card:hover {
+  transform:translateY(-3px);
+  box-shadow:var(--shadow);
+}
+
+.expertise-number {
+  color:var(--accent);
+  font-size:.78rem;
+  font-weight:700;
+  margin-bottom:15px;
+}
+
+.expertise-card h3 { font-size:1.1rem; margin-bottom:7px; }
+.expertise-card p { color:var(--muted); font-size:.9rem; }
+
+.filters {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:30px;
+}
+
+.filter-btn {
+  border:1px solid var(--line);
+  background:var(--card);
+  color:var(--muted);
+  border-radius:999px;
+  padding:8px 15px;
+  font-family:inherit;
+  font-size:.82rem;
+  cursor:pointer;
+  transition:all .2s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background:var(--accent);
+  border-color:var(--accent);
+  color:#fff;
+}
+
+.portfolio-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:22px;
+  width:100%;
+  min-width:0;
+}
+
+.project {
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  overflow:hidden;
+  box-shadow:0 8px 30px rgba(20,20,25,.04);
+  min-width:0;
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+
+.project:hover {
+  transform:translateY(-4px);
+  box-shadow:var(--shadow);
+}
+
+.project.hidden { display:none; }
+
+.project-image {
+  aspect-ratio:16/10;
+  overflow:hidden;
+  background:#eee;
+}
+
+.project-image img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  cursor:zoom-in;
+  transition:transform .4s ease;
+}
+
+.project:hover .project-image img { transform:scale(1.025); }
+
+.project-content { padding:24px; }
+
+.project-category {
+  color:var(--accent);
+  font-size:.7rem;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  font-weight:700;
+  margin-bottom:9px;
+}
+
+.project h3 {
+  font-size:1.25rem;
+  line-height:1.25;
+  margin-bottom:10px;
+}
+
+.project-description {
+  color:var(--muted);
+  font-size:.9rem;
+  line-height:1.65;
+  margin-bottom:17px;
+}
+
+.project-meta {
+  color:#55555c;
+  font-size:.78rem;
+  line-height:1.6;
+}
+
+.project-link {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  margin-top:16px;
+  color:var(--accent);
+  font-size:.84rem;
+  font-weight:700;
+  transition:gap .2s ease;
+}
+
+.project-link:hover { gap:10px; }
+.project-newsletter { grid-column:1/-1; }
+
+.newsletter-gallery {
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  grid-template-rows:1fr 1fr;
+  gap:8px;
+  height:430px;
+  background:#eee;
+  padding:8px;
+}
+
+.newsletter-gallery img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:top;
+  border-radius:10px;
+  background:#fff;
+  cursor:zoom-in;
+}
+
+.newsletter-gallery img:first-child { grid-row:1/3; }
+
+.image-modal {
+  display:none;
+  position:fixed;
+  z-index:99999;
+  inset:0;
+  width:100vw;
+  height:100vh;
+  padding:24px;
+  background:rgba(0,0,0,.90);
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+.image-modal.open { display:flex; }
+
+.image-modal img {
+  display:block;
+  width:auto;
+  height:auto;
+  max-width:calc(100vw - 48px);
+  max-height:calc(100vh - 48px);
+  object-fit:contain;
+  border-radius:8px;
+  cursor:default;
+}
+
+.image-modal-close {
+  position:fixed;
+  top:14px;
+  right:22px;
+  z-index:100000;
+  border:0;
+  background:transparent;
+  color:#fff;
+  font-size:44px;
+  line-height:1;
+  cursor:pointer;
+}
+
+.newsletter-content { padding:28px; }
+.newsletter-content h3 { font-size:1.45rem; margin-bottom:10px; }
+
+.resume-block { margin-bottom:42px; }
+.resume-block h3 { font-size:1.15rem; margin-bottom:20px; }
+
+.timeline {
+  display:flex;
+  flex-direction:column;
+  gap:26px;
+}
+
+.timeline-item {
+  display:grid;
+  grid-template-columns:120px minmax(0,1fr);
+  gap:20px;
+  min-width:0;
+}
+
+.timeline-content { min-width:0; }
+
+.timeline-date {
+  color:var(--accent);
+  font-size:.78rem;
+  font-weight:700;
+}
+
+.timeline-content h4 { font-size:1rem; margin-bottom:3px; }
+.timeline-content p { color:var(--muted); font-size:.88rem; }
+
+.resume-list {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px 30px;
+}
+
+.resume-list div { font-size:.9rem; color:var(--muted); }
+.resume-list strong { color:var(--text); }
+
+.contact-card {
+  background:var(--dark);
+  color:#fff;
+  padding:40px;
+  border-radius:var(--radius);
+}
+
+.contact-card .section-label { color:#d9a38c; }
+.contact-card h2 { margin-bottom:15px; }
+
+.contact-card p {
+  color:#c8c8cc;
+  max-width:620px;
+  margin-bottom:25px;
+}
+
+.contact-links { display:flex; flex-wrap:wrap; gap:10px; }
+
+.contact-link {
+  display:inline-block;
+  background:#fff;
+  color:var(--dark);
+  padding:10px 16px;
+  border-radius:999px;
+  font-size:.85rem;
+  font-weight:600;
+}
+
+footer {
+  color:var(--muted);
+  font-size:.78rem;
+  padding-top:25px;
+  border-top:1px solid var(--line);
+}
+
+/* Landing page previews */
+
+.landing-preview {
+  aspect-ratio:16/10;
+  padding:20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg,#eee7df,#f8f4ef);
+}
+
+.preview-window {
+  width:100%;
+  height:100%;
+  background:#fff;
+  border-radius:10px;
+  overflow:hidden;
+  box-shadow:0 8px 28px rgba(35,25,20,.12);
+  display:flex;
+  flex-direction:column;
+}
+
+.preview-bar {
+  height:24px;
+  flex-shrink:0;
+  background:#f4f1ed;
+  border-bottom:1px solid #e8e2dc;
+  display:flex;
+  align-items:center;
+  gap:5px;
+  padding:0 10px;
+}
+
+.preview-dot {
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#c9bfb7;
+}
+
+.preview-body {
+  flex:1;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  min-height:0;
+}
+
+.preview-copy {
+  padding:clamp(12px,2vw,24px);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:flex-start;
+  gap:8px;
+}
+
+.preview-eyebrow {
+  font-size:.55rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:#9b6b50;
+  font-weight:700;
+}
+
+.preview-title {
+  font-family:Georgia,serif;
+  font-size:clamp(1rem,2.1vw,1.8rem);
+  line-height:1.08;
+  color:#292522;
+}
+
+.preview-subtitle {
+  font-size:clamp(.55rem,.9vw,.75rem);
+  line-height:1.4;
+  color:#77716b;
+}
+
+.preview-cta {
+  margin-top:4px;
+  background:#a86f51;
+  color:white;
+  padding:6px 11px;
+  border-radius:2px;
+  font-size:.55rem;
+  text-transform:uppercase;
+}
+
+.preview-art {
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(145deg,#d9c9b8,#b8a18e);
+}
+
+.preview-art:before,
+.preview-art:after {
+  content:"";
+  position:absolute;
+  border-radius:50%;
+  background:rgba(255,255,255,.35);
+}
+
+.preview-art:before {
+  width:75%;
+  aspect-ratio:1;
+  right:-12%;
+  top:8%;
+}
+
+.preview-art:after {
+  width:55%;
+  aspect-ratio:1;
+  left:3%;
+  bottom:-18%;
+  background:rgba(93,70,53,.2);
+}
+
+.preview-art.christmas { background:linear-gradient(145deg,#d6ddd2,#a8b8a5); }
+.preview-art.fabric { background:linear-gradient(145deg,#e4d8ca,#b9a28d); }
+.preview-art.furniture { background:linear-gradient(145deg,#c8c0b5,#8b7b6d); }
+
+.preview-art .shape {
+  position:absolute;
+  z-index:1;
+  left:22%;
+  bottom:16%;
+  width:58%;
+  height:35%;
+  border-radius:45% 45% 8px 8px;
+  background:rgba(255,255,255,.72);
+  box-shadow:0 14px 18px rgba(40,30,20,.12);
+}
+
+.preview-art .shape:before,
+.preview-art .shape:after {
+  content:"";
+  position:absolute;
+  width:18%;
+  height:90%;
+  bottom:-65%;
+  background:#806b5a;
+  border-radius:4px;
+}
+
+.preview-art .shape:before { left:10%; }
+.preview-art .shape:after { right:10%; }
+
+@media(max-width:1100px) {
+  .site { grid-template-columns:250px minmax(0,1fr); gap:35px; }
+}
+
+@media(max-width:980px) {
+  .site { grid-template-columns:1fr; gap:45px; }
+  .sidebar { position:relative; top:auto; }
+  .profile {
+    display:grid;
+    grid-template-columns:120px 1fr;
+    column-gap:25px;
+    align-items:center;
+  }
+  .profile-photo {
+    width:120px;
+    height:120px;
+    grid-row:span 3;
+    margin-bottom:0;
+  }
+  .nav { grid-column:1/-1; flex-direction:row; flex-wrap:wrap; }
+  .nav a { margin-left:0; }
+}
+
+@media(max-width:800px) {
+  .site { grid-template-columns:1fr; padding:35px 22px; }
+  .portfolio-grid,.expertise-grid,.resume-list { grid-template-columns:1fr; }
+  .project-newsletter { grid-column:auto; }
+  .timeline-item { grid-template-columns:1fr; gap:5px; }
+}
+
+@media(max-width:700px) {
+  .site { padding:30px 18px; }
+  section { margin-bottom:75px; }
+  .profile { display:block; }
+  .profile-photo { margin-bottom:18px; }
+  .profile h1 { font-size:1.7rem; }
+  .newsletter-gallery {
+    height:auto;
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:250px 180px;
+  }
+  .newsletter-gallery img:first-child {
+    grid-column:1/-1;
+    grid-row:auto;
+  }
+  .contact-card { padding:28px; }
+  .image-modal { padding:16px; }
+  .image-modal img {
+    max-width:calc(100vw - 32px);
+    max-height:calc(100vh - 32px);
+  }
+}
+
+@media(max-width:600px) {
+  .site { padding-left:16px; padding-right:16px; }
+  h2 { font-size:2rem; }
+  .newsletter-gallery {
+    grid-template-columns:1fr;
+    grid-template-rows:300px 220px 220px;
+  }
+  .newsletter-gallery img:first-child { grid-column:auto; }
+  .landing-preview { padding:15px; }
+}
+</style>
+</head>
+
+<body>
+<div class="site">
+
+<aside class="sidebar">
+  <div class="profile">
+
+    <img class="profile-photo" src="Duthe Gaelle Photo.png" alt="Gaëlle Duthe">
+
+    <h1>Gaëlle Duthe</h1>
+
+    <div class="language-switch" role="group" aria-label="Choose website language">
+      <button type="button" class="active" data-language="en" aria-pressed="true">EN</button>
+      <button type="button" data-language="fr" aria-pressed="false">FR</button>
+      <button type="button" data-language="es" aria-pressed="false">ES</button>
+    </div>
+
+    <p class="profile-role">Multilingual Copywriter &amp;<br>Localization Specialist</p>
+
+    <div class="contact-info">
+      <a href="mailto:gaelleduthe@yahoo.fr">gaelleduthe@yahoo.fr</a>
+      <a href="https://www.linkedin.com/in/gaelle-duthe-1846861b8/" target="_blank" rel="noopener">LinkedIn</a>
     </div>
   </div>
-</article>
+
+  <nav class="nav" aria-label="Main navigation">
+    <a href="#about">About</a>
+    <a href="#expertise">Expertise</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#resume">Resume</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</aside>
+
+<main>
+
+<section id="about">
+  <div class="section-label">About</div>
+  <h2>Words that work<br>across languages.</h2>
+
+  <p class="intro">
+    I create, translate, localize and optimize digital content
+    for French-speaking and international audiences, combining
+    editorial expertise with marketing, SEO/GEO and AI-assisted workflows.
+  </p>
+
+  <div class="about-highlight">
+    <strong>Clear words. Natural localization.</strong><br>
+    Content adapted to the audience — not simply translated word for word.
+  </div>
+</section>
+
+<section id="expertise">
+  <div class="section-label">Expertise</div>
+  <h2>What I do</h2>
+
+  <div class="expertise-grid">
+    <div class="expertise-card"><div class="expertise-number">01</div><h3>Copywriting</h3><p>Engaging and conversion-focused content adapted to brand identity and audience.</p></div>
+    <div class="expertise-card"><div class="expertise-number">02</div><h3>Translation</h3><p>English and Spanish to French translation with a focus on accuracy, fluency and natural language.</p></div>
+    <div class="expertise-card"><div class="expertise-number">03</div><h3>Localization</h3><p>Adapting content, tone and messaging to French-speaking audiences and cultural expectations.</p></div>
+    <div class="expertise-card"><div class="expertise-number">04</div><h3>SEO Content</h3><p>Search-focused content combining readability, structure and keyword strategy.</p></div>
+    <div class="expertise-card"><div class="expertise-number">05</div><h3>GEO Content</h3><p>Content structured to improve visibility and relevance across AI-powered search experiences.</p></div>
+    <div class="expertise-card"><div class="expertise-number">06</div><h3>Editing &amp; Proofreading</h3><p>Editorial review, proofreading and quality assurance for polished final content.</p></div>
+  </div>
+</section>
+
+<section id="portfolio">
+  <div class="section-label">Portfolio</div>
+  <h2>Selected work</h2>
+
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="localization">Localization</button>
+    <button class="filter-btn" data-filter="copywriting">Copywriting</button>
+    <button class="filter-btn" data-filter="ecommerce">E-commerce</button>
+    <button class="filter-btn" data-filter="landing-pages">Landing Pages</button>
+  </div>
+
+  <div class="portfolio-grid">
+
+    <article class="project" data-category="localization copywriting">
+      <div class="project-image">
+        <img src="beliani-french-days.png" alt="Beliani French Days campaign" loading="lazy" onclick="openImage(this.src,this.alt)">
+      </div>
+      <div class="project-content">
+        <div class="project-category">Localization · Copywriting</div>
+        <h3>Beliani French Days Campaign</h3>
+        <p class="project-description">French adaptation of a promotional campaign, combining transcreation, localization and brand voice adaptation for the French market.</p>
+        <div class="project-meta">EN → FR · Campaign adaptation · Transcreation · Voice-over · Quality assurance</div>
+      </div>
+    </article>
+
+    <article class="project" data-category="localization copywriting ecommerce">
+      <div class="project-image">
+        <img src="beliani-product-content.png" alt="Beliani product content localization" loading="lazy" onclick="openImage(this.src,this.alt)">
+      </div>
+      <div class="project-content">
+        <div class="project-category">Localization · E-commerce</div>
+        <h3>Beliani Product Content Localization</h3>
+        <p class="project-description">Localization of product content for the French market, with attention to natural language, clarity, consistency and e-commerce tone of voice.</p>
+        <div class="project-meta">EN → FR · Product localization · E-commerce · Content adaptation</div>
+      </div>
+    </article>
+
+    <!-- NEWSLETTER: captures first, one clear project description below -->
+    <article class="project project-newsletter" data-category="localization copywriting">
+      <div class="newsletter-gallery">
+        <img src="newsletter-1.png" alt="Newsletter project – screenshot 1" loading="lazy" onclick="openImage(this.src,this.alt)">
+        <img src="newsletter-2.png" alt="Newsletter project – screenshot 2" loading="lazy" onclick="openImage(this.src,this.alt)">
+        <img src="newsletter-3.png" alt="Newsletter project – screenshot 3" loading="lazy" onclick="openImage(this.src,this.alt)">
+      </div>
+
+      <div class="project-content">
+        <h3>Newsletter Localization &amp; Content Adaptation</h3>
+        <p class="project-description">Translation and adaptation of a newsletter for a French-speaking audience. The project focused on natural language, tone of voice, readability and cultural relevance, going beyond word-for-word translation to create content that feels natural to French readers.</p>
+        <div class="project-meta">EN → FR · Translation · Localization · Copywriting · Content adaptation · Editorial quality</div>
+      </div>
+    </article>
+
+    <!-- LANDING PAGE 1 -->
+    <article class="project" data-category="landing-pages ecommerce localization">
+      <div class="project-image landing-preview">
+        <div class="preview-window">
+          <div class="preview-bar"><i class="preview-dot"></i><i class="preview-dot"></i><i class="preview-dot"></i></div>
+          <div class="preview-body">
+            <div class="preview-copy">
+              <span class="preview-eyebrow">Beliani · Inspiration</span>
+              <div class="preview-title">A magical Christmas at home</div>
+              <p class="preview-subtitle">Create a warm, festive atmosphere with thoughtful seasonal details.</p>
+              <span class="preview-cta">Discover the edit</span>
+            </div>
+            <div class="preview-art christmas"><span class="shape"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-content">
+        <div class="project-category">Landing Page · Content Creation · AI · Localization</div>
+        <h3>Christmas Home Decoration</h3>
+        <p class="project-description">Concept development and copywriting for an inspiring landing page dedicated to Christmas decorations. Creation of a warm editorial universe, combining curated product selections and AI-assisted content development to enhance creativity, engagement and SEO visibility.</p>
+        <div class="project-meta">FR · Editorial concept · AI-assisted content creation · Copywriting · Proofreading · Localization</div>
+        <a class="project-link" href="https://www.beliani.fr/content/decoration-de-noel-pour-la-maison/" target="_blank" rel="noopener noreferrer">View live landing page ↗</a>
+      </div>
+    </article>
+
+    <!-- LANDING PAGE 2 -->
+    <article class="project" data-category="landing-pages ecommerce localization">
+      <div class="project-image landing-preview">
+        <div class="preview-window">
+          <div class="preview-bar"><i class="preview-dot"></i><i class="preview-dot"></i><i class="preview-dot"></i></div>
+          <div class="preview-body">
+            <div class="preview-copy">
+              <span class="preview-eyebrow">Beliani · Home guide</span>
+              <div class="preview-title">Bouclé or chenille?</div>
+              <p class="preview-subtitle">Discover the textures, benefits and style of each fabric.</p>
+              <span class="preview-cta">Read the guide</span>
+            </div>
+            <div class="preview-art fabric"><span class="shape"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-content">
+        <div class="project-category">Landing Page · Content Creation · AI · Localization</div>
+        <h3>Bouclé or Chenille Fabric: Comparison Guide</h3>
+        <p class="project-description">Creation of a landing page exploring two key fabrics in interior design. Editorial research, content development and product storytelling, with AI support to explore creative angles and refine the copy while maintaining a natural and engaging tone.</p>
+        <div class="project-meta">FR · Editorial research · AI-assisted content creation · Copywriting · Proofreading · Localization</div>
+        <a class="project-link" href="https://www.beliani.fr/content/tissu-boucle-ou-chenille-guide-comparatif/" target="_blank" rel="noopener noreferrer">View live landing page ↗</a>
+      </div>
+    </article>
+
+    <!-- LANDING PAGE 3 -->
+    <article class="project" data-category="landing-pages ecommerce localization">
+      <div class="project-image landing-preview">
+        <div class="preview-window">
+          <div class="preview-bar"><i class="preview-dot"></i><i class="preview-dot"></i><i class="preview-dot"></i></div>
+          <div class="preview-body">
+            <div class="preview-copy">
+              <span class="preview-eyebrow">Beliani · Style guide</span>
+              <div class="preview-title">Industrial style, made simple</div>
+              <p class="preview-subtitle">Explore materials, shapes and ideas for an urban-inspired home.</p>
+              <span class="preview-cta">Explore the style</span>
+            </div>
+            <div class="preview-art furniture"><span class="shape"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-content">
+        <div class="project-category">Landing Page · Content Creation · AI · Localization</div>
+        <h3>Industrial Furniture Guide</h3>
+        <p class="project-description">Development of an editorial landing page dedicated to industrial-style furniture. Creation of an engaging concept and immersive content, from initial research to copywriting, using AI to explore creative angles, enrich the editorial approach and improve SEO performance.</p>
+        <div class="project-meta">FR · Editorial concept · AI-assisted content creation · Copywriting · Proofreading · Localization</div>
+        <a class="project-link" href="https://www.beliani.fr/content/guide-du-mobilier-industriel/" target="_blank" rel="noopener noreferrer">View live landing page ↗</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="resume">
+  <div class="section-label">Resume</div>
+  <h2>Experience &amp; education</h2>
+
+  <div class="resume-block">
+    <h3>Professional Experience</h3>
+    <div class="timeline">
+      <div class="timeline-item"><div class="timeline-date">2024—2026</div><div class="timeline-content"><h4>Copywriter &amp; Translator</h4><p>French · English · Spanish</p></div></div>
+      <div class="timeline-item"><div class="timeline-date">2022—2024</div><div class="timeline-content"><h4>Marketing &amp; Customer Service Assistant Manager</h4><p>Sprachcaffe — Frankfurt, Germany</p></div></div>
+      <div class="timeline-item"><div class="timeline-date">2020—2022</div><div class="timeline-content"><h4>Marketing &amp; Communications Intern</h4><p>Artisans du Monde — Toulouse, France</p></div></div>
+      <div class="timeline-item"><div class="timeline-date">2018—2020</div><div class="timeline-content"><h4>Tourism &amp; International Customer Service Intern</h4><p>Metz Tourist Office — Metz, France</p></div></div>
+    </div>
+  </div>
+
+  <div class="resume-block">
+    <h3>Education</h3>
+    <div class="timeline">
+      <div class="timeline-item"><div class="timeline-date">2020—2022</div><div class="timeline-content"><h4>Master’s Degree in International Business Languages</h4><p>University of Perpignan</p></div></div>
+      <div class="timeline-item"><div class="timeline-date">2017—2020</div><div class="timeline-content"><h4>Double Degree in English &amp; Spanish</h4><p>Erasmus year in Valladolid, Spain · Graduated with honors</p></div></div>
+    </div>
+  </div>
+
+  <div class="resume-block">
+    <h3>Languages</h3>
+    <div class="resume-list">
+      <div><strong>French</strong> — Native</div>
+      <div><strong>English</strong> — C1</div>
+      <div><strong>Spanish</strong> — C1</div>
+      <div><strong>German</strong> — A2</div>
+    </div>
+  </div>
+
+  <div class="resume-block">
+    <h3>Tools</h3>
+    <div class="resume-list">
+      <div>Microsoft Office</div><div>Google Workspace</div>
+      <div>ChatGPT</div><div>Claude</div>
+      <div>Trello</div><div>ClickUp</div><div>InDesign</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-card">
+    <div class="section-label">Contact</div>
+    <h2>Let's work together.</h2>
+    <p>Looking for multilingual content, French localization or editorial support? Get in touch and let's discuss your project.</p>
+    <div class="contact-links">
+      <a class="contact-link" href="mailto:gaelleduthe@yahoo.fr?subject=Contact%20from%20your%20portfolio">Email me</a>
+      <a class="contact-link" href="https://www.linkedin.com/in/gaelle-duthe-1846861b8/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Gaëlle Duthe · Multilingual Copywriter &amp; Localization Specialist
+</footer>
+
+</main>
+</div>
+
+<div id="imageModal" class="image-modal" role="dialog" aria-modal="true" aria-label="Enlarged portfolio image" onclick="closeImage()">
+  <button class="image-modal-close" type="button" aria-label="Close image" onclick="event.stopPropagation();closeImage()">×</button>
+  <img id="modalImage" src="" alt="" onclick="event.stopPropagation()">
+</div>
+
+<script>
+function openImage(src,alt) {
+  const modal=document.getElementById("imageModal");
+  const image=document.getElementById("modalImage");
+  image.src=src;
+  image.alt=alt||"Enlarged portfolio image";
+  modal.classList.add("open");
+  document.body.classList.add("modal-open");
+}
+
+function closeImage() {
+  const modal=document.getElementById("imageModal");
+  const image=document.getElementById("modalImage");
+  modal.classList.remove("open");
+  document.body.classList.remove("modal-open");
+  image.src="";
+  image.alt="";
+}
+
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape") closeImage();
+});
+
+/* Portfolio filters */
+const filterButtons=document.querySelectorAll(".filter-btn");
+const projects=document.querySelectorAll(".project");
+
+filterButtons.forEach(button=>{
+  button.addEventListener("click",()=>{
+    const filter=button.dataset.filter;
+    filterButtons.forEach(btn=>btn.classList.toggle("active",btn===button));
+    projects.forEach(project=>{
+      const categories=(project.dataset.category||"").split(/\s+/);
+      project.classList.toggle("hidden",filter!=="all"&&!categories.includes(filter));
+    });
+  });
+});
+
+/* Active navigation */
+const sections=document.querySelectorAll("main section");
+const navLinks=document.querySelectorAll(".nav a");
+
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      navLinks.forEach(link=>{
+        link.classList.toggle("active",link.getAttribute("href")==="#"+entry.target.id);
+      });
+    }
+  });
+},{threshold:.25,rootMargin:"-20% 0px -60% 0px"});
+
+sections.forEach(section=>observer.observe(section));
+
+/* Translations */
+const translations = {
+
+fr: {
+".profile-role":["Rédactrice multilingue &<br>Spécialiste en localisation"],
+".nav a":["À propos","Expertise","Portfolio","CV","Contact"],
+"#about .section-label":["À propos"],
+"#about h2":["Des mots qui voyagent<br>au-delà des langues."],
+"#about .intro":["Je crée, traduis, localise et optimise des contenus digitaux pour des publics francophones et internationaux, en associant expertise éditoriale, marketing, SEO/GEO et outils d’intelligence artificielle."],
+"#about .about-highlight":["<strong>Des mots justes. Une localisation naturelle.</strong><br>Des contenus adaptés à leur public — et non simplement traduits mot à mot."],
+
+"#expertise .section-label":["Expertise"],
+"#expertise > h2":["Mes compétences"],
+".expertise-card h3":["Rédaction","Traduction","Localisation","Contenus SEO","Contenus GEO","Révision & correction"],
+".expertise-card p":[
+"Des contenus engageants et orientés conversion, adaptés à l’identité de marque et au public cible.",
+"Traduction de l’anglais et de l’espagnol vers le français, avec une attention particulière portée à la précision, à la fluidité et au naturel.",
+"Adaptation des contenus, du ton et des messages aux publics francophones et à leurs références culturelles.",
+"Des contenus pensés pour les moteurs de recherche, alliant lisibilité, structure et stratégie de mots-clés.",
+"Des contenus structurés pour renforcer leur visibilité et leur pertinence dans les expériences de recherche basées sur l’IA.",
+"Relecture éditoriale, correction et contrôle qualité pour des contenus finalisés et soignés."
+],
+
+"#portfolio .section-label":["Portfolio"],
+"#portfolio > h2":["Quelques projets"],
+".filters button":["Tout","Localisation","Rédaction","E-commerce","Pages de contenu"],
+
+".project-category":[
+"Localisation · Rédaction",
+"Localisation · E-commerce",
+"Landing page · Création de contenu · IA · Localisation",
+"Landing page · Création de contenu · IA · Localisation",
+"Landing page · Création de contenu · IA · Localisation"
+],
+
+".project h3":[
+"Campagne French Days – Beliani",
+"Localisation de contenus produits – Beliani",
+"Décoration de Noël pour la maison",
+"Bouclé ou chenille : guide comparatif",
+"Guide du mobilier industriel"
+],
+
+".project-description":[
+"Adaptation en français d’une campagne promotionnelle, associant transcréation, localisation et adaptation de la voix de marque au marché français.",
+"Localisation de contenus produits pour le marché français, avec une attention particulière portée au naturel de la langue, à la clarté, à la cohérence et au ton e-commerce.",
+"Conception du concept et rédaction d’une landing page inspirante autour de la décoration de Noël. Création d’un univers éditorial chaleureux, associant sélection de produits et création de contenus assistée par l’IA pour renforcer la créativité, l’engagement et la visibilité SEO.",
+"Création d’une landing page autour de deux matières phares de la décoration intérieure. Recherche éditoriale, développement du contenu et mise en valeur des produits, avec l’appui de l’IA pour explorer des angles créatifs et affiner les textes tout en conservant un ton naturel et engageant.",
+"Conception d’une landing page éditoriale dédiée à l’univers du mobilier industriel. Création d’un concept attractif et de contenus immersifs, de la recherche initiale à la rédaction, avec l’IA pour explorer des pistes créatives, enrichir l’approche éditoriale et optimiser le référencement."
+],
+
+".project-meta":[
+"EN → FR · Adaptation de campagne · Transcréation · Voix off · Contrôle qualité",
+"EN → FR · Localisation produit · E-commerce · Adaptation de contenu",
+"FR · Concept éditorial · Création de contenu avec IA · Rédaction · Relecture · Localisation",
+"FR · Recherche éditoriale · Création de contenu avec IA · Rédaction · Relecture · Localisation",
+"FR · Concept éditorial · Création de contenu avec IA · Rédaction · Relecture · Localisation"
+],
+
+".project-link":["Voir la page en ligne ↗","Voir la page en ligne ↗","Voir la page en ligne ↗"],
+
+".preview-eyebrow":["Beliani · Inspiration","Beliani · Guide déco","Beliani · Guide de style"],
+".preview-title":["Un Noël magique à la maison","Bouclé ou chenille ?","Le style industriel"],
+".preview-subtitle":[
+"Créez une atmosphère chaleureuse et festive grâce à des détails de saison.",
+"Découvrez les textures, les atouts et le style de chaque tissu.",
+"Explorez les matières, les formes et les idées pour un intérieur urbain."
+],
+".preview-cta":["Découvrir","Lire le guide","Explorer le style"],
+
+"#resume .section-label":["CV"],
+"#resume > h2":["Expérience & formation"],
+".resume-block h3":["Expérience professionnelle","Formation","Langues","Outils"],
+
+".timeline-content h4":[
+"Rédactrice & traductrice",
+"Responsable adjointe marketing & service client",
+"Stagiaire marketing & communication",
+"Stagiaire tourisme & accueil international",
+"Master Langues étrangères appliquées – Commerce international",
+"Double licence anglais & espagnol"
+],
+
+".timeline-content p":[
+"Français · Anglais · Espagnol",
+"Sprachcaffe — Francfort, Allemagne",
+"Artisans du Monde — Toulouse, France",
+"Office de tourisme de Metz — Metz, France",
+"Université de Perpignan",
+"Année Erasmus à Valladolid, Espagne · Diplômée avec mention"
+],
+
+".resume-list div":[
+"<strong>Français</strong> — Langue maternelle",
+"<strong>Anglais</strong> — C1",
+"<strong>Espagnol</strong> — C1",
+"<strong>Allemand</strong> — A2",
+"Microsoft Office","Google Workspace","ChatGPT","Claude","Trello","ClickUp","InDesign"
+],
+
+"#contact .section-label":["Contact"],
+"#contact h2":["Travaillons ensemble."],
+"#contact .contact-card p":["Besoin de contenus multilingues, de localisation en français ou d’un accompagnement éditorial ? Contactez-moi pour discuter de votre projet."],
+".contact-link":["M’écrire","LinkedIn"],
+"footer":["© 2026 Gaëlle Duthe · Rédactrice multilingue & spécialiste en localisation"]
+},
+
+es: {
+".profile-role":["Redactora multilingüe &<br>Especialista en localización"],
+".nav a":["Sobre mí","Especialidades","Portfolio","CV","Contacto"],
+"#about .section-label":["Sobre mí"],
+"#about h2":["Palabras que conectan<br>más allá de los idiomas."],
+"#about .intro":["Creo, traduzco, localizo y optimizo contenidos digitales para públicos francófonos e internacionales, combinando experiencia editorial, marketing, SEO/GEO y herramientas de inteligencia artificial."],
+"#about .about-highlight":["<strong>Palabras claras. Una localización natural.</strong><br>Contenidos adaptados a cada público, no simplemente traducidos palabra por palabra."],
+
+"#expertise .section-label":["Especialidades"],
+"#expertise > h2":["Qué puedo hacer"],
+".expertise-card h3":["Redacción publicitaria","Traducción","Localización","Contenidos SEO","Contenidos GEO","Edición y corrección"],
+".expertise-card p":[
+"Contenidos atractivos y orientados a la conversión, adaptados a la identidad de marca y al público objetivo.",
+"Traducción del inglés y del español al francés, con especial atención a la precisión, la fluidez y la naturalidad.",
+"Adaptación de contenidos, tono y mensajes a los públicos francófonos y a sus referencias culturales.",
+"Contenidos optimizados para buscadores que combinan legibilidad, estructura y estrategia de palabras clave.",
+"Contenidos estructurados para mejorar su visibilidad y relevancia en experiencias de búsqueda basadas en IA.",
+"Revisión editorial, corrección y control de calidad para conseguir contenidos finales impecables."
+],
+
+"#portfolio .section-label":["Portfolio"],
+"#portfolio > h2":["Una selección de proyectos"],
+".filters button":["Todos","Localización","Redacción","E-commerce","Landing pages"],
+
+".project-category":[
+"Localización · Redacción",
+"Localización · E-commerce",
+"Landing page · Creación de contenido · IA · Localización",
+"Landing page · Creación de contenido · IA · Localización",
+"Landing page · Creación de contenido · IA · Localización"
+],
+
+".project h3":[
+"Campaña French Days – Beliani",
+"Localización de contenidos de producto – Beliani",
+"Decoración navideña para el hogar",
+"Tejido bouclé o chenilla: guía comparativa",
+"Guía de muebles de estilo industrial"
+],
+
+".project-description":[
+"Adaptación al francés de una campaña promocional que combina transcreación, localización y adaptación de la voz de marca al mercado francés.",
+"Localización de contenidos de producto para el mercado francés, cuidando la naturalidad del idioma, la claridad, la coherencia y el tono propio del comercio electrónico.",
+"Conceptualización y redacción de una landing page inspiradora dedicada a la decoración navideña. Creación de un universo editorial cálido que combina una selección de productos con contenidos desarrollados con ayuda de IA para potenciar la creatividad, la interacción y la visibilidad SEO.",
+"Creación de una landing page dedicada a dos tejidos destacados en el mundo de la decoración. Investigación editorial, desarrollo de contenidos y puesta en valor de los productos, con el apoyo de la IA para explorar enfoques creativos y perfeccionar los textos sin perder un tono natural y atractivo.",
+"Desarrollo de una landing page editorial dedicada al universo del mobiliario industrial. Creación de un concepto atractivo y de contenidos envolventes, desde la investigación inicial hasta la redacción, utilizando la IA para explorar ideas creativas, enriquecer el enfoque editorial y optimizar el posicionamiento SEO."
+],
+
+".project-meta":[
+"EN → FR · Adaptación de campaña · Transcreación · Voz en off · Control de calidad",
+"EN → FR · Localización de producto · E-commerce · Adaptación de contenidos",
+"FR · Concepto editorial · Creación de contenidos con IA · Redacción · Revisión · Localización",
+"FR · Investigación editorial · Creación de contenidos con IA · Redacción · Revisión · Localización",
+"FR · Concepto editorial · Creación de contenidos con IA · Redacción · Revisión · Localización"
+],
+
+".project-link":["Ver landing page ↗","Ver landing page ↗","Ver landing page ↗"],
+
+".preview-eyebrow":["Beliani · Inspiración","Beliani · Guía de decoración","Beliani · Guía de estilo"],
+".preview-title":["Una Navidad mágica en casa","¿Bouclé o chenilla?","Estilo industrial"],
+".preview-subtitle":[
+"Crea un ambiente cálido y festivo con detalles de temporada.",
+"Descubre las texturas, ventajas y el estilo de cada tejido.",
+"Explora materiales, formas e ideas para un hogar de inspiración urbana."
+],
+".preview-cta":["Descubrir","Leer la guía","Explorar el estilo"],
+
+"#resume .section-label":["CV"],
+"#resume > h2":["Experiencia y formación"],
+".resume-block h3":["Experiencia profesional","Formación académica","Idiomas","Herramientas"],
+
+".timeline-content h4":[
+"Redactora y traductora",
+"Asistente de dirección de marketing y atención al cliente",
+"Becaria de marketing y comunicación",
+"Becaria de turismo y atención al visitante internacional",
+"Máster en Lenguas Aplicadas al Comercio Internacional",
+"Doble titulación en inglés y español"
+],
+
+".timeline-content p":[
+"Francés · Inglés · Español",
+"Sprachcaffe — Fráncfort, Alemania",
+"Artisans du Monde — Toulouse, Francia",
+"Oficina de Turismo de Metz — Metz, Francia",
+"Universidad de Perpiñán",
+"Año Erasmus en Valladolid, España · Graduada con mención de honor"
+],
+
+".resume-list div":[
+"<strong>Francés</strong> — Nativo",
+"<strong>Inglés</strong> — C1",
+"<strong>Español</strong> — C1",
+"<strong>Alemán</strong> — A2",
+"Microsoft Office","Google Workspace","ChatGPT","Claude","Trello","ClickUp","InDesign"
+],
+
+"#contact .section-label":["Contacto"],
+"#contact h2":["Trabajemos juntos."],
+"#contact .contact-card p":["¿Necesitas contenidos multilingües, localización al francés o apoyo editorial? Escríbeme y hablemos de tu proyecto."],
+".contact-link":["Escríbeme","LinkedIn"],
+"footer":["© 2026 Gaëlle Duthe · Redactora multilingüe y especialista en localización"]
+}
+};
+
+/* Language switching */
+const originalContent = new Map();
+
+function setLanguage(language) {
+  const dictionary = translations[language] || {};
+
+  document.documentElement.lang = language;
+
+  const allSelectors = new Set([
+    ...Object.keys(translations.fr),
+    ...Object.keys(translations.es)
+  ]);
+
+  allSelectors.forEach(selector => {
+    const elements = document.querySelectorAll(selector);
+    const values = dictionary[selector];
+
+    elements.forEach((element,index) => {
+      if (!originalContent.has(element)) {
+        originalContent.set(element,element.innerHTML);
+      }
+
+      element.innerHTML =
+        values && values[index] !== undefined
+          ? values[index]
+          : originalContent.get(element);
+    });
+  });
+
+  document.querySelectorAll(".language-switch button").forEach(button => {
+    const active = button.dataset.language === language;
+    button.classList.toggle("active",active);
+    button.setAttribute("aria-pressed",String(active));
+  });
+
+  const titles = {
+    en: [
+      "Gaëlle Duthe | Multilingual Copywriter & Localization Specialist",
+      "Gaëlle Duthe — multilingual copywriter and localization specialist working across content, translation, SEO and digital marketing."
+    ],
+    fr: [
+      "Gaëlle Duthe | Rédactrice multilingue & spécialiste en localisation",
+      "Gaëlle Duthe — rédactrice multilingue et spécialiste en localisation, traduction, SEO et marketing digital."
+    ],
+    es: [
+      "Gaëlle Duthe | Redactora multilingüe y especialista en localización",
+      "Gaëlle Duthe — redactora multilingüe y especialista en localización, traducción, SEO y marketing digital."
+    ]
+  };
+
+  document.title = titles[language][0];
+  document.querySelector('meta[name="description"]').content = titles[language][1];
+}
+
+document.querySelectorAll(".language-switch button").forEach(button => {
+  button.addEventListener("click",() => setLanguage(button.dataset.language));
+});
+
+setLanguage("en");
+</script>
+
+</body>
+</html>
